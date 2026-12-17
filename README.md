@@ -16,15 +16,7 @@ py -m venv .venv
 
 Open the planner at http://127.0.0.1:8000/ and administration at http://127.0.0.1:8000/admin/. Use the account created by `createsuperuser` to sign in to admin.
 
-## Run on Linux or macOS
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py createsuperuser
-.venv/bin/python manage.py runserver
-```
 
 The local development server listens on loopback. Create the admin account once per database.
 
