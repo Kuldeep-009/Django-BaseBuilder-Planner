@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Base Builder Atlas{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'atlas/style.css' %}">
+  <script src="{% static 'atlas/app.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="{% url 'atlas:home' %}"><span class="brand-mark" aria-hidden="true"><i></i></span> Base Builder <strong>Atlas</strong></a>
+      <nav aria-label="Main navigation" class="topnav">
+        <a href="{% url 'atlas:home' %}">Game library</a>
+        {% if request.user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+        {% if request.user.is_authenticated %}
+          <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit" class="text-button">Sign out</button></form>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer"><span>Base Builder Atlas</span><span>Location evidence and planning estimates are labeled throughout the atlas.</span></footer>
+  <dialog id="photo-viewer" aria-label="Location photo" class="photo-viewer">
+    <form method="dialog"><button type="submit" class="button small">Close image</button></form>
+    <img alt="">
+    <p></p>
+  </dialog>
+</body>
+</html>

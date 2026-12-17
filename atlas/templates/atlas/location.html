@@ -1,0 +1,39 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}{{ site.name }}{% endblock %}
+{% block game_content %}
+<p class="crumb"><a href="{% url 'atlas:locations' game.slug %}">← Locations</a></p>
+<div class="detail-grid">
+  <article class="surface site-detail">
+    {% include "atlas/photo.html" %}
+    <div class="card-body">
+      <p class="eyebrow">{{ site.region }}</p>
+      <h2>{{ site.name }}</h2>
+      {% include "atlas/waypoint.html" %}
+      <p class="tag">{{ site.evidence|default:"Named scouting area" }}</p>
+      {% if site.locked %}<p class="notice">Enable this site’s progression setting on the Planner page after you unlock it.</p>{% endif %}
+      <dl class="facts">
+        <dt>Terrain</dt><dd>{{ site.terrain }}</dd>
+        <dt>Resources and availability</dt><dd>{{ site.resources }}</dd>
+        <dt>Build considerations</dt><dd>{{ site.caveat }}</dd>
+        {% if site.placement %}<dt>Suggested placement</dt><dd>{{ site.placement }}</dd>{% endif %}
+        {% if site.landmark %}<dt>Nearby landmark</dt><dd>{{ site.landmark }}</dd>{% endif %}
+      </dl>
+      {% if site.citations %}<p class="source-credit">Location references · {{ site.citations|join:" · " }}</p>{% endif %}
+    </div>
+  </article>
+  <aside class="stack">
+    <section class="surface card-body">
+      <h3>Estimated role fit</h3>
+      <ul class="ratings">
+        {% for fit in fits %}<li><span>{{ fit.name }}</span><meter min="0" max="5" value="{{ fit.value }}">{{ fit.value }} of 5</meter><strong>{{ fit.value }}/5</strong></li>{% endfor %}
+      </ul>
+      <a class="button small" href="{% url 'atlas:compare' game.slug %}?site={{ site.id }}">Compare this location</a>
+    </section>
+    <form class="surface card-body form-stack" method="post">
+      {% csrf_token %}
+      {{ form.note.as_field_group }}
+      <button class="button small" type="submit">Save waypoint</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

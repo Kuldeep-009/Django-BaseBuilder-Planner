@@ -1,0 +1,14 @@
+{% extends "atlas/base.html" %}
+{% block title %}{% block section_title %}Locations{% endblock %} · {{ game.name }} · Base Builder Atlas{% endblock %}
+{% block content %}
+<header class="game-heading tone-{{ game.color }}">
+  <a class="back-link" href="{% url 'atlas:home' %}">← All games</a>
+  <p class="eyebrow">{{ game.subtitle }}</p>
+  <h1>{{ game.name }}</h1>
+  <p>{{ profile.intro }}</p>
+</header>
+<nav class="game-tabs" aria-label="{{ game.name }} planner pages">
+  {% for tab in tabs %}<a href="{{ tab.url }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>{% endfor %}
+</nav>
+{% block game_content %}{% endblock %}
+{% endblock %}

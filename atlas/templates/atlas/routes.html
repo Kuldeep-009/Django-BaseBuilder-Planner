@@ -1,0 +1,14 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}Resource routes{% endblock %}
+{% block game_content %}
+<div class="section-bar"><div><p class="eyebrow">Palworld field guide</p><h2>Rare resource routes</h2></div></div>
+<div class="site-grid">
+  {% for route in routes %}
+    <article class="surface card-body">
+      <p class="eyebrow">{{ route.mode }}</p><h3>{{ route.name }}</h3>
+      <p>{{ route.text }}</p><p>{{ route.extra }}</p>
+      <p class="source-credit">References · {{ route.citations|join:" · " }}</p>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% if site.photo %}
+  <figure class="site-photo">
+    <a href="{{ site.photo_url }}" data-photo data-credit="{{ site.photo.credit }}" aria-label="Enlarge {{ site.photo.label }}">
+      <img src="{{ site.photo_url }}" alt="{{ site.photo.label }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" loading="lazy">
+    </a>
+    <figcaption>{{ site.photo.label }} <span>· {{ site.photo.credit }}</span></figcaption>
+  </figure>
+{% else %}
+  <div class="photo-missing"><span class="brand-mark" aria-hidden="true"><i></i></span><p>Verified location photo unavailable</p></div>
+{% endif %}

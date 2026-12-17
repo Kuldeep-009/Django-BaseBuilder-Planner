@@ -1,0 +1,16 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}Layouts{% endblock %}
+{% block game_content %}
+<div class="section-bar"><div><p class="eyebrow">Build zones &amp; inventory</p><h2>Base layouts</h2></div></div>
+<div class="site-grid">
+  {% for entry in entries %}
+    <article class="surface card-body">
+      <p class="eyebrow">{{ entry.label }} · {{ entry.role_name }}</p>
+      <h3>{{ entry.site.name }}</h3>
+      {% include "atlas/waypoint.html" with site=entry.site %}
+      <p>{{ entry.site.terrain }}</p>
+      <a class="button" href="{% url 'atlas:layout' game.slug entry.slot %}">Open layout <span aria-hidden="true">→</span></a>
+    </article>
+  {% empty %}<p class="notice">Adjust your choices on the <a href="{% url 'atlas:planner' game.slug %}">Planner</a> to get a layout.</p>{% endfor %}
+</div>
+{% endblock %}

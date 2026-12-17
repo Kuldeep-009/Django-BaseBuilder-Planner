@@ -1,0 +1,30 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}Compare{% endblock %}
+{% block game_content %}
+<div class="section-bar"><div><p class="eyebrow">Scouting board</p><h2>Compare locations</h2></div></div>
+<form class="surface card-body" method="get" data-compare>
+  <input type="hidden" name="submitted" value="1">
+  <fieldset>
+    <legend>Choose up to three locations</legend>
+    <div class="choice-grid">
+      {% for site in columns %}
+        <label class="choice"><input type="checkbox" name="site" value="{{ site.id }}"{% if site.selected %} checked{% endif %}> {{ site.name }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="actions"><button class="button primary" type="submit">Compare locations</button><span class="muted" data-compare-count aria-live="polite"></span></div>
+</form>
+{% if sites %}
+<div class="table-wrap surface">
+  <table>
+    <caption class="sr-only">Selected location comparison</caption>
+    <thead>
+      <tr><th scope="col">Location details</th>
+        {% for site in sites %}<th scope="col">{% if site.photo %}<a href="{{ site.photo_url }}" data-photo data-credit="{{ site.photo.credit }}" aria-label="Enlarge {{ site.photo.label }}"><img class="table-photo" src="{{ site.photo_url }}" alt="{{ site.photo.label }}" loading="lazy"></a>{% endif %}<a href="{% url 'atlas:location' game.slug site.id %}">{{ site.name }}</a></th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>{% for label, values in rows %}<tr><th scope="row">{{ label }}</th>{% for value in values %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% else %}<p class="page-note">Select locations to populate the comparison.</p>{% endif %}
+{% endblock %}

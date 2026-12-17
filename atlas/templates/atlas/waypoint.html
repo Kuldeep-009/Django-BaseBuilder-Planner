@@ -1,0 +1,8 @@
+{% if site.reference %}
+  <p class="waypoint">
+    <strong>{{ site.reference.label }}</strong>
+    <span>{% if site.reference.kind == "pin" %}Documented map pin{% elif site.reference.kind == "landmark" %}Landmark reference{% else %}Scouting area{% endif %} · {{ site.reference.source }}</span>
+  </p>
+{% elif site.waypoint %}
+  <p class="waypoint"><strong>{{ site.waypoint }}</strong><span>Scouting reference</span></p>
+{% endif %}

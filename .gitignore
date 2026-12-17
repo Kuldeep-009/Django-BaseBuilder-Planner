@@ -1,0 +1,6 @@
+.venv/
+*.sqlite3
+__pycache__/
+*.py[cod]
+collected-static/
+.env

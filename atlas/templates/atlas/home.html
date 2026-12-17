@@ -1,0 +1,35 @@
+{% extends "atlas/base.html" %}
+{% block content %}
+<section class="hero">
+  <img src="{{ hero_url }}" alt="" fetchpriority="high">
+  <div class="hero-content">
+    <p class="eyebrow">Survival &amp; building planner</p>
+    <h1>Base Builder <em>Atlas</em></h1>
+    <p>Choose a game to scout base locations, compare resources, and turn your picks into a build plan.</p>
+    <a href="#games" class="button primary">Browse {{ total_games }} games <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section id="games">
+  <div class="section-bar">
+    <div><p class="eyebrow">Game library</p><h2>Choose your game</h2></div>
+    <form class="search-form" method="get">
+      <label class="sr-only" for="game-search">Find a game</label>
+      <input type="search" name="q" id="game-search" value="{{ query }}" placeholder="Find a game" maxlength="100">
+      <button class="button" type="submit">Search</button>
+    </form>
+  </div>
+  {% if query %}<p class="muted">{{ games|length }} matching game{{ games|length|pluralize }}. <a href="{% url 'atlas:home' %}#games">Clear search</a></p>{% endif %}
+  <div class="game-grid">
+    {% for game in games %}
+      <a class="game-card tone-{{ game.color }}" href="{% url 'atlas:locations' game.slug %}">
+        <img src="{{ game.cover_url }}" width="768" height="432" alt="" loading="lazy">
+        <div class="game-card-copy">
+          <span class="eyebrow">{{ game.subtitle }}</span>
+          <h3>{{ game.name }}</h3>
+          <span class="muted">{{ game.site_count }} locations</span><span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    {% empty %}<p class="muted">No games matched your search.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
