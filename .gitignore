@@ -4,3 +4,7 @@ __pycache__/
 *.py[cod]
 collected-static/
 .env
+venv/
+*.zip
+.env.*
+!.env.example

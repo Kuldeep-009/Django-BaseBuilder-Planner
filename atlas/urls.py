@@ -1,8 +1,11 @@
 from django.urls import path
 from . import views
+from . import seo
 
 app_name = "atlas"
 urlpatterns = [
+    path("robots.txt", seo.robots, name="robots"),
+    path("sitemap.xml", seo.sitemap, name="sitemap"),
     path("", views.home, name="home"),
     path("games/<slug:game>/", views.game_entry, name="game"),
     path("games/<slug:game>/locations/", views.locations, name="locations"),
