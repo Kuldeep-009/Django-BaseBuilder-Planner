@@ -1,0 +1,29 @@
+{% extends "atlas/game.html" %}
+{% block game_content %}
+<section>
+  <div class="section-bar">
+    <div><p class="eyebrow">Scout {{ sites|length }} location{{ sites|length|pluralize }}</p><h2>Base locations</h2></div>
+    <form class="search-form" method="get">
+      <label class="sr-only" for="site-search">Search locations or resources</label>
+      <input type="search" name="q" id="site-search" value="{{ query }}" placeholder="Location or resource" maxlength="100">
+      <button class="button" type="submit">Search</button>
+    </form>
+  </div>
+  <p class="page-note">{{ profile.note }}{% if query %} <a href="{% url 'atlas:locations' game.slug %}">Clear search</a>{% endif %}</p>
+  <div class="site-grid">
+    {% for site in sites %}
+      <article class="surface site-card">
+        {% include "atlas/photo.html" %}
+        <div class="card-body">
+          <p class="eyebrow">{{ site.region }}</p>
+          <h3><a href="{% url 'atlas:location' game.slug site.id %}">{{ site.name }}</a></h3>
+          {% include "atlas/waypoint.html" %}
+          {% if site.locked %}<p class="tag warning">Progression locked</p>{% endif %}
+          <p>{{ site.resources }}</p>
+          <a class="button small" href="{% url 'atlas:location' game.slug site.id %}">Scout location <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    {% empty %}<p>No locations matched your search.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

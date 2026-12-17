@@ -1,0 +1,76 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}Planner{% endblock %}
+{% block game_content %}
+<div class="section-bar"><div><p class="eyebrow">Plan the build</p><h2>{% if profile.alternatives %}Choose a base site{% else %}Build your base network{% endif %}</h2></div></div>
+{% if profile.alternatives %}<p class="page-note">These three recommendations are alternative sites. Pick one for your build.</p>{% endif %}
+<div class="planner-grid">
+  <form method="post" class="surface card-body form-stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% if form.setting_fields %}
+    <fieldset class="form-stack">
+      <legend>Game settings</legend>
+      {% for field in form.setting_fields %}
+        <div>{% if field.widget_type == "checkbox" %}<label class="choice">{{ field }} {{ field.label }}</label>{% else %}{{ field.label_tag }}{{ field }}{% endif %}{{ field.errors }}</div>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    <fieldset class="form-stack">
+      <legend>Resource priorities</legend>
+      <p class="muted">Use 0 to ignore a resource and 5 to give it the most weight.</p>
+      {% if presets %}
+      {{ presets|json_script:"priority-presets" }}
+      <label for="preset">Load a preset</label>
+      <select id="preset" data-preset>
+        <option value="">Custom priorities</option>
+        <option value="balanced">Balanced</option><option value="oil">Oil</option><option value="feybreak">Feybreak</option><option value="worldtree">World Tree</option>
+      </select>
+      {% endif %}
+      {% for field in form.priority_fields %}<div class="priority">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+    </fieldset>
+    <fieldset class="form-stack">
+      <legend>Purposes and pinned sites</legend>
+      {% for role, pin in form.slot_fields %}
+        <div class="slot">
+          <h3>{% if profile.alternatives %}Option{% else %}Base{% endif %} {{ forloop.counter }}</h3>
+          {{ role.as_field_group }} {{ pin.as_field_group }}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <button type="submit" class="button primary">Save &amp; recommend</button>
+  </form>
+  <section>
+    <h3 class="subheading">{% if profile.alternatives %}Recommended options{% else %}Recommended setup{% endif %}</h3>
+    {% if result %}
+      <div class="stack">
+      {% for entry in entries %}
+        {% with site=entry.site %}
+        <article class="surface plan-card">
+          {% include "atlas/photo.html" %}
+          <div class="card-body">
+            <p class="eyebrow">{{ entry.label }} · {{ entry.role_name }}</p>
+            <h3><a href="{% url 'atlas:location' game.slug site.id %}">{{ site.name }}</a></h3>
+            {% include "atlas/waypoint.html" %}
+            <p class="muted">Estimated role fit {{ entry.role_fit }}/5{% if entry.pinned %} · Pinned{% endif %}</p>
+            <p>{{ site.resources }}</p>
+            <a class="button small" href="{% url 'atlas:layout' game.slug entry.slot %}">View base layout</a>
+          </div>
+        </article>
+        {% endwith %}
+      {% endfor %}
+      </div>
+      <div class="surface card-body coverage">
+        <h3>Estimated resource coverage</h3>
+        <p class="muted">Highest coverage among the selected {% if profile.alternatives %}options{% else %}bases{% endif %}. Route access may contribute to the estimate.</p>
+        <ul class="ratings">{% for item in coverage %}<li><span>{{ item.name }} <small>· priority {{ item.weight }}</small></span><meter min="0" max="5" value="{{ item.value }}">{{ item.value }} of 5</meter><strong>{{ item.value }}/5</strong></li>{% endfor %}</ul>
+        <div class="actions">
+          <a class="button primary small" href="{% url 'atlas:checklist' game.slug %}">Construction checklist</a>
+          <a class="button small" href="{% url 'atlas:export' game.slug %}?download=1">Download plan</a>
+        </div>
+      </div>
+    {% else %}
+      <p class="notice">No set of three locations fits these purposes and pins. Try another purpose or enable unlocked areas above.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

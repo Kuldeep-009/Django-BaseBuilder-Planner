@@ -1,0 +1,27 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}Checklist{% endblock %}
+{% block game_content %}
+<div class="section-bar"><div><p class="eyebrow">Track construction</p><h2>Construction checklist</h2></div></div>
+{% if groups %}
+<form method="post" data-checklist class="stack">
+  {% csrf_token %}
+  <div class="surface card-body progress-panel">
+    <strong data-progress-label aria-live="polite">{{ completed }} / {{ total }} complete</strong>
+    <progress aria-label="Checklist progress" value="{{ completed }}" max="{{ total }}"></progress>
+    <div class="actions">
+      <button class="button primary" type="submit">Save progress</button>
+      <a class="button" href="{% url 'atlas:export' game.slug %}?download=1">Download plan</a>
+      <button class="button" type="button" hidden data-copy="{% url 'atlas:export' game.slug %}">Copy saved plan</button>
+      <span class="muted" data-copy-status aria-live="polite"></span>
+    </div>
+  </div>
+  {% for group in groups %}
+    <fieldset class="surface card-body task-group">
+      <legend>{{ group.title }}</legend>
+      {% for task in group.tasks %}<label class="task"><input type="checkbox" name="done" value="{{ task.id }}"{% if task.checked %} checked{% endif %}><span>{{ task.text }}</span></label>{% endfor %}
+    </fieldset>
+  {% endfor %}
+  <button type="submit" class="button primary bottom-save">Save progress</button>
+</form>
+{% else %}<p class="notice">Adjust your choices on the <a href="{% url 'atlas:planner' game.slug %}">Planner</a> to generate a checklist.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}{{ entry.label }} layout{% endblock %}
+{% block game_content %}
+<div class="section-bar"><div><p class="eyebrow">{{ entry.label }} · {{ entry.role_name }}</p><h2>{{ entry.site.name }}</h2></div><a class="button small" href="{% url 'atlas:layouts' game.slug %}">All layouts</a></div>
+<nav class="slot-tabs" aria-label="Layouts in the current plan">
+  {% for row in entries %}<a class="button small" href="{% url 'atlas:layout' game.slug row.slot %}"{% if row.slot == entry.slot %} aria-current="page"{% endif %}>{{ row.label }}</a>{% endfor %}
+</nav>
+<section class="surface card-body placement">
+  <h3>Suggested placement</h3><p>{{ layout.placement }}</p>
+  <p>{{ layout.flow }}</p>
+  {% if layout.staffing %}<p class="muted">{{ layout.staffing }}</p>{% endif %}
+  {% if layout.note %}<p class="muted">{{ layout.note }}</p>{% endif %}
+</section>
+<h3 class="subheading">Layout sketch</h3>
+<p class="muted">Use this zone arrangement as a starting point. Rotate it to suit the site's terrain and entrances.</p>
+<div class="blueprint">
+  {% for zone in layout.zones %}
+    <a class="zone zone-{{ forloop.counter }}" href="#zone-{{ forloop.counter }}"><strong>{{ zone.name }}</strong>{% if zone.label %}<span>{{ zone.label }}</span>{% endif %}</a>
+  {% endfor %}
+</div>
+<div class="site-grid facility-grid">
+  {% for zone in layout.zones %}
+    <section class="surface card-body" id="zone-{{ forloop.counter }}">
+      <h3>{{ zone.name }}</h3>
+      <p>{{ zone.tip }}</p>
+      {% include "atlas/items.html" with items=zone.items %}
+      {% if zone.upgrades %}<details><summary>Upgrades</summary>{% include "atlas/items.html" with items=zone.upgrades %}</details>{% endif %}
+    </section>
+  {% endfor %}
+  {% if layout.siteFacilities %}
+    <section class="surface card-body"><h3>Site-specific facilities</h3>{% include "atlas/items.html" with items=layout.siteFacilities %}</section>
+  {% endif %}
+</div>
+{% if layout_citations %}<p class="source-credit">Facility references · {{ layout_citations|join:" · " }}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,53 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="anyio" />
+          <option value="email-validator" />
+          <option value="fastapi" />
+          <option value="fastapi-cli" />
+          <option value="fastapi-cloud-cli" />
+          <option value="httpx" />
+          <option value="pandas" />
+          <option value="pydantic" />
+          <option value="pydantic-settings" />
+          <option value="rich-toolkit" />
+          <option value="sentry-sdk" />
+          <option value="SQLAlchemy" />
+          <option value="starlette" />
+          <option value="typer" />
+          <option value="uvicorn" />
+          <option value="watchfiles" />
+          <option value="annotated-doc" />
+          <option value="certifi" />
+          <option value="charset-normalizer" />
+          <option value="click" />
+          <option value="cloudpickle" />
+          <option value="detect-installer" />
+          <option value="dnspython" />
+          <option value="greenlet" />
+          <option value="httptools" />
+          <option value="idna" />
+          <option value="markdown-it-py" />
+          <option value="MarkupSafe" />
+          <option value="narwhals" />
+          <option value="numpy" />
+          <option value="packaging" />
+          <option value="pydantic_core" />
+          <option value="PyMySQL" />
+          <option value="python-dateutil" />
+          <option value="python-dotenv" />
+          <option value="python-multipart" />
+          <option value="PyYAML" />
+          <option value="threadpoolctl" />
+          <option value="typing-inspection" />
+          <option value="tzdata" />
+          <option value="urllib3" />
+          <option value="websockets" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

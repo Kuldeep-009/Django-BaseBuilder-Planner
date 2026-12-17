@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Base Builder Atlas | Survival Game Base Planner{% endblock %}</title>
+  <meta name="description" content="{% if site and game %}Explore {{ site.name }} in {{ game.name }}: terrain, resources, coordinates and base-building considerations.{% elif game %}{{ game.name }} base building planner: {% if page == 'locations' %}scout base locations and resources{% elif page == 'compare' %}compare base locations and resources{% elif page == 'planner' %}plan a complementary base network{% elif page == 'layouts' %}explore recommended base layouts and facilities{% elif page == 'checklist' %}prepare a construction checklist{% elif page == 'routes' %}find rare-resource routes{% elif page == 'calculator' %}calculate production rates{% else %}explore base-building tools{% endif %} with Base Builder Atlas.{% else %}Explore survival game base locations, compare resources, plan base layouts and create construction checklists with Base Builder Atlas.{% endif %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% if request.resolver_match.url_name == 'login' or request.GET or request.resolver_match.url_name == 'layout' %}<meta name="robots" content="noindex, follow">{% endif %}
+  <meta property="og:site_name" content="Base Builder Atlas">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:title" content="{% if site and game %}{{ site.name }} | {{ game.name }}{% elif game %}{{ game.name }} Base Planner{% else %}Base Builder Atlas | Survival Game Base Planner{% endif %}">
+  <link rel="stylesheet" href="{% static 'atlas/style.css' %}">
+  <script src="{% static 'atlas/app.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="{% url 'atlas:home' %}"><span class="brand-mark" aria-hidden="true"><i></i></span> Base Builder <strong>Atlas</strong></a>
+      <nav aria-label="Main navigation" class="topnav">
+        <a href="{% url 'atlas:home' %}">Game library</a>
+        {% if request.user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+        {% if request.user.is_authenticated %}
+          <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit" class="text-button">Sign out</button></form>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer"><span>Base Builder Atlas</span><span>Location evidence and planning estimates are labeled throughout the atlas.</span></footer>
+  <dialog id="photo-viewer" aria-label="Location photo" class="photo-viewer">
+    <form method="dialog"><button type="submit" class="button small">Close image</button></form>
+    <img alt="">
+    <p></p>
+  </dialog>
+</body>
+</html>

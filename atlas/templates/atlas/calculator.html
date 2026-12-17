@@ -1,0 +1,23 @@
+{% extends "atlas/game.html" %}
+{% block section_title %}Rate calculator{% endblock %}
+{% block game_content %}
+<div class="section-bar"><div><p class="eyebrow">Satisfactory logistics</p><h2>Extractor rate calculator</h2></div></div>
+<div class="detail-grid">
+  <form method="get" class="surface card-body form-stack">
+    <p>Enter belt capacity in items/min or pipe capacity in m³/min.</p>
+    {{ form.as_div }}
+    <button class="button primary" type="submit">Calculate rate</button>
+  </form>
+  {% if result %}
+    <section class="surface card-body">
+      <h3>Estimated extraction</h3>
+      <dl class="facts">
+        <dt>Raw output</dt><dd>{{ result.raw|floatformat:2 }} {{ result.units }}</dd>
+        <dt>Delivered output</dt><dd>{{ result.delivered|floatformat:2 }} {{ result.units }}</dd>
+        <dt>Extractor power</dt><dd>{{ result.power|floatformat:2 }} MW</dd>
+      </dl>
+      {% if result.limited %}<p class="tag warning">Transport capacity limits output.</p>{% endif %}
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

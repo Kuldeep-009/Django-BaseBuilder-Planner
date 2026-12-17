@@ -1,0 +1,14 @@
+{% extends "atlas/base.html" %}
+{% block title %}Sign in · Base Builder Atlas{% endblock %}
+{% block content %}
+<section class="surface card-body login-panel">
+  <p class="eyebrow">Private workspace</p>
+  <h1>Sign in</h1>
+  <form method="post" class="form-stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button type="submit" class="button primary">Sign in</button>
+  </form>
+</section>
+{% endblock %}
